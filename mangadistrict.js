@@ -1,7 +1,7 @@
 Park.register({
   key: 'mangadistrict',
   name: 'MangaDistrict',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.15.6',
   type: 'comic',
   category: 'doujin',
@@ -130,7 +130,7 @@ Park.register({
     return {
       id: slug, title, cover: this.imageFrom(coverNode), url,
       description: descriptionNode ? Park.html.text(descriptionNode) : '',
-      authors: [...new Set(authors)], tags: [...new Set(tags)], subtitle: status, chapters,
+      authors: [...new Set(authors)], tags: [...new Set(tags)], subtitle: status, chapters: chapters.reverse(),
     };
   },
 
