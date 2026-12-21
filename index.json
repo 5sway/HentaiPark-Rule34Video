@@ -1,5 +1,42 @@
 {
   "name": "5sway HentaiPark Manhwa Sources",
   "apiVersion": 2,
-  "sources": []
+  "sources": [
+    {
+      "key": "manhwah",
+      "name": "ManhwaH",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "Каталог, сортировка, жанры, карточки серий и чтение глав.",
+      "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/manhwah.js",
+      "sha256": "fe4b603a5c6b9c897e41fceb30943a34a64d9368d60817d666070faf38ad4d30",
+      "apiVersion": 2
+    },
+    {
+      "key": "mangadistrict",
+      "name": "MangaDistrict",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "Каталог Madara, поиск, сведения о сериях и чтение глав.",
+      "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/mangadistrict.js",
+      "sha256": "91abd0de776f56d6023e96bd276e93e8096e73fa9f0785f1e6c80650eaebbef8",
+      "apiVersion": 2
+    },
+    {
+      "key": "hiperdex",
+      "name": "HiperDex",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "tRPC-каталог, поиск с фильтрами, серии и чтение глав.",
+      "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/hiperdex.js",
+      "sha256": "fa556df73024a28b4eeaf90471bf4bd9756e2eefb51ecbc15dd665838c05551b",
+      "apiVersion": 2
+    }
+  ]
 }
