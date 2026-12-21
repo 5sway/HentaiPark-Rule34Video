@@ -1,7 +1,7 @@
 Park.register({
   key: 'hiperdex',
   name: 'HiperDex',
-  version: '0.1.1',
+  version: '0.1.2',
   minAppVersion: '0.15.6',
   type: 'comic',
   category: 'doujin',
@@ -10,7 +10,7 @@ Park.register({
   domains: ['hiperdex.com'],
   linkPatterns: ['hiperdex\\.com/manga/([^/?#]+)'],
   network: { mode: 'auto', headers: { Accept: 'application/json, text/plain, */*' } },
-  imageNetwork: { mode: 'auto', origin: 'https://hiperdex.com', domains: ['r2d2storage.com'] },
+  imageNetwork: { mode: 'browser', origin: 'https://hiperdex.com', domains: ['r2d2storage.com'] },
   imageHeaders: { Referer: 'https://hiperdex.com/' },
   defaultFeed: 'popular',
   feeds: [
