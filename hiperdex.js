@@ -1,7 +1,7 @@
 Park.register({
   key: 'hiperdex',
   name: 'HiperDex',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.15.6',
   type: 'comic',
   category: 'doujin',
@@ -114,7 +114,7 @@ Park.register({
     if (!series || series.id == null || !series.slug) throw Park.error('NOT_FOUND', 'Серия HiperDex не найдена');
     const chaptersData = await this.trpc('series.chapters', { seriesId: Number(series.id) });
     if (!Array.isArray(chaptersData)) throw Park.error('PARSE', 'HiperDex вернул некорректный список глав');
-    const chapters = chaptersData.map(ch => ({
+    const chapters = chaptersData.slice().reverse().map(ch => ({
       id: `${String(ch.number)}:${String(ch.id)}`,
       title: ch.title && /\d+(?:\.\d+)?/.test(ch.title) ? String(ch.title) : `Chapter ${String(ch.number).replace(/\.0$/, '')}${ch.title ? ` · ${ch.title}` : ''}`,
     }));
