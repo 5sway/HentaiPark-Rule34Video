@@ -1,7 +1,7 @@
 Park.register({
   key: 'manhwah',
   name: 'ManhwaH',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.15.6',
   type: 'comic',
   category: 'doujin',
@@ -135,8 +135,8 @@ Park.register({
     const data = await this.requestJson(`/comics/${encodeURIComponent(String(id))}`);
     const comic = data?.data;
     if (!comic || comic.id == null) throw Park.error('NOT_FOUND', 'Произведение ManhwaH не найдено');
-    const chapters = (comic.chapters || []).map(ch => ({ id: String(ch.id), title: `Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
-    const raws = (comic.raw_chapters || []).map(ch => ({ id: String(ch.id), title: `Raw · Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
+    const chapters = (comic.chapters || []).slice().reverse().map(ch => ({ id: String(ch.id), title: `Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
+    const raws = (comic.raw_chapters || []).slice().reverse().map(ch => ({ id: String(ch.id), title: `Raw · Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
     const rawMode = this.config.rawChapters || 'untranslated';
     const showRaws = rawMode === 'always' || (rawMode === 'untranslated' && chapters.length === 0);
     return {
