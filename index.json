@@ -1,0 +1,16 @@
+{
+  "name": "5sway HentaiPark Sources",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "rule34video",
+      "name": "Rule34Video",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "description": "Open Rule34Video inside HentaiPark using its original website interface.",
+      "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/rule34video.js",
+      "sha256": "9f1f4a6bb4c520e0ced2f0a969909848742e1765141a60047c893a3f74d870c3",
+      "apiVersion": 2
+    }
+  ]
+}
