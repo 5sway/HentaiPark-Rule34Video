@@ -29,13 +29,13 @@
     {
       "key": "hiperdex",
       "name": "HiperDex",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "tRPC-каталог, поиск с фильтрами, серии и чтение глав.",
       "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/hiperdex.js",
-      "sha256": "bc43c8e01dd95ddd4d257843e23c796cb37973e37616598369d68c0b36644947",
+      "sha256": "e93df0a7713c97c5e6df9e9acf7b715dd262637ef409ee9717046809f2d7063d",
       "apiVersion": 2
     }
   ]
