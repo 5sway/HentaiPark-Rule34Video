@@ -78,6 +78,15 @@ Park.register({
     ]},
   ],
 
+  settings: [{
+    key: 'rawChapters', label: 'Raw главы', type: 'select', default: 'untranslated',
+    options: [
+      { value: 'untranslated', label: 'Только если нет переведённых глав' },
+      { value: 'always', label: 'Всегда показывать Raw' },
+      { value: 'never', label: 'Не показывать Raw' },
+    ],
+  }],
+
   API: 'https://manhwah.com/api',
 
   async requestJson(path, params = {}) {
@@ -85,7 +94,7 @@ Park.register({
     for (const [key, value] of Object.entries(params)) {
       if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, String(value));
     }
-    return await this.http.json(url.toString(), { headers: { Accept: 'application/json, text/plain, */*', Referer: 'https://manhwah.com/' } });
+    return await this.http.json(url.toString(), { headers: { Accept: 'application/json, text/plain, */*', Referer: 'https://manhwah.com/', 'X-Requested-With': 'XMLHttpRequest' } });
   },
 
   listItem(row) {
@@ -128,6 +137,8 @@ Park.register({
     if (!comic || comic.id == null) throw Park.error('NOT_FOUND', 'Произведение ManhwaH не найдено');
     const chapters = (comic.chapters || []).map(ch => ({ id: String(ch.id), title: `Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
     const raws = (comic.raw_chapters || []).map(ch => ({ id: String(ch.id), title: `Raw · Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
+    const rawMode = this.config.rawChapters || 'untranslated';
+    const showRaws = rawMode === 'always' || (rawMode === 'untranslated' && chapters.length === 0);
     return {
       ...this.listItem(comic),
       url: `https://manhwah.com/title-detail/${encodeURIComponent(String(comic.id))}`,
@@ -135,7 +146,7 @@ Park.register({
       authors: [comic.author, comic.artist].filter(Boolean).map(String),
       tags: (comic.genres || []).map(g => typeof g === 'string' ? g : g?.name).filter(Boolean),
       rating: Number(comic.rating) || undefined,
-      chapters: [...chapters, ...raws],
+      chapters: [...chapters, ...(showRaws ? raws : [])],
     };
   },
 
