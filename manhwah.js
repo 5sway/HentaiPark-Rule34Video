@@ -1,7 +1,7 @@
 Park.register({
   key: 'manhwah',
   name: 'ManhwaH',
-  version: '0.1.1',
+  version: '0.1.2',
   minAppVersion: '0.15.6',
   type: 'comic',
   category: 'doujin',
@@ -10,7 +10,11 @@ Park.register({
   domains: ['manhwah.com'],
   linkPatterns: ['manhwah\\.com/title-detail/([^/?#]+)'],
   network: { mode: 'auto', headers: { Accept: 'application/json, text/plain, */*' } },
-  imageHeaders: { Referer: 'https://manhwah.com/' },
+  imageHeaders: {
+    Referer: 'https://manhwah.com/',
+    Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+  },
+  imageNetwork: { mode: 'browser', origin: 'https://manhwah.com', domains: ['manhwah.com'] },
   defaultFeed: 'popular',
   feeds: [
     { key: 'popular', label: 'Популярное' },
