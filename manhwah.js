@@ -127,7 +127,7 @@ Park.register({
     const comic = data?.data;
     if (!comic || comic.id == null) throw Park.error('NOT_FOUND', 'Произведение ManhwaH не найдено');
     const chapters = (comic.chapters || []).map(ch => ({ id: String(ch.id), title: `Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
-    const raws = (comic.raw_chapters || []).map(ch => ({ id: String(ch.id), title: `Raw · Chapter ${String(ch.chapter_number).replace(/\\.0$/, '')}` }));
+    const raws = (comic.raw_chapters || []).map(ch => ({ id: String(ch.id), title: `Raw · Chapter ${String(ch.chapter_number).replace(/\.0$/, '')}` }));
     return {
       ...this.listItem(comic),
       url: `https://manhwah.com/title-detail/${encodeURIComponent(String(comic.id))}`,
