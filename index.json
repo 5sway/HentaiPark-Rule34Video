@@ -11,7 +11,7 @@
       "category": "doujin",
       "description": "Каталог, сортировка, жанры, карточки серий и чтение глав.",
       "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/manhwah.js",
-      "sha256": "fe4b603a5c6b9c897e41fceb30943a34a64d9368d60817d666070faf38ad4d30",
+      "sha256": "cb7f58b8047cdb3ff38a00008fe1fc3c3c57e537f98809a9ee0bf008f5d1f169",
       "apiVersion": 2
     },
     {
@@ -23,7 +23,7 @@
       "category": "doujin",
       "description": "Каталог Madara, поиск, сведения о сериях и чтение глав.",
       "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/mangadistrict.js",
-      "sha256": "91abd0de776f56d6023e96bd276e93e8096e73fa9f0785f1e6c80650eaebbef8",
+      "sha256": "55e2243c17040d967f8d939a110709b8cc94f6249569954b06be2aee6720d3fa",
       "apiVersion": 2
     },
     {
