@@ -5,13 +5,13 @@
     {
       "key": "manhwah",
       "name": "ManhwaH",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "Каталог, сортировка, жанры, карточки серий и чтение глав.",
       "url": "https://raw.githubusercontent.com/5sway/HentaiPark-Rule34Video/main/manhwah.js",
-      "sha256": "697d3bd80fd38ebda14891ed84592e1f4e39996c2bc49a05f29e72477b18de59",
+      "sha256": "9327e016f87ba94e5257f5afaa11eb765fcb6fcb94d1df0b7395d2e6100c021b",
       "apiVersion": 2
     },
     {
