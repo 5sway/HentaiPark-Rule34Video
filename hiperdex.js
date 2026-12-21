@@ -116,7 +116,7 @@ Park.register({
     if (!Array.isArray(chaptersData)) throw Park.error('PARSE', 'HiperDex вернул некорректный список глав');
     const chapters = chaptersData.map(ch => ({
       id: `${String(ch.number)}:${String(ch.id)}`,
-      title: ch.title && /\\d+(?:\\.\\d+)?/.test(ch.title) ? String(ch.title) : `Chapter ${String(ch.number).replace(/\\.0$/, '')}${ch.title ? ` · ${ch.title}` : ''}`,
+      title: ch.title && /\d+(?:\.\d+)?/.test(ch.title) ? String(ch.title) : `Chapter ${String(ch.number).replace(/\.0$/, '')}${ch.title ? ` · ${ch.title}` : ''}`,
     }));
     return {
       ...this.toItem(series),
