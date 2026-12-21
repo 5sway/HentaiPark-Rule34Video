@@ -33,7 +33,7 @@ Park.register({
     if (!value) return '';
     try {
       const url = new URL(value, base);
-      if (url.protocol !== 'https:' || !/(^|\\.)mangadistrict\\.com$/i.test(url.hostname)) return '';
+      if (url.protocol !== 'https:' || !/(^|\.)mangadistrict\.com$/i.test(url.hostname)) return '';
       url.hash = '';
       return url.toString();
     } catch { return ''; }
@@ -57,7 +57,7 @@ Park.register({
       const anchor = container.querySelector('.post-title h3 a, .post-title h5 a, .post-title a, a[href*="/series/"]');
       if (!anchor) continue;
       const url = this.absoluteUrl(anchor.getAttribute('href'));
-      if (!url || !/\\/series\\/[^/]+\\/?$/i.test(new URL(url).pathname)) continue;
+      if (!url || !/\/series\/[^/]+\/?$/i.test(new URL(url).pathname)) continue;
       const slug = new URL(url).pathname.split('/').filter(Boolean).at(-1);
       if (!slug || seen.has(slug)) continue;
       const title = (anchor.textContent || anchor.getAttribute('title') || '').trim();
@@ -81,7 +81,7 @@ Park.register({
       url.searchParams.set('post_type', 'wp-manga');
     }
     if (sort) url.searchParams.set('m_orderby', sort);
-    if (page > 1) url.pathname = `${url.pathname.replace(/\\/$/, '')}/page/${Math.max(1, Number(page))}/`;
+    if (page > 1) url.pathname = `${url.pathname.replace(/\/$/, '')}/page/${Math.max(1, Number(page))}/`;
     const html = await this.http.text(url.toString(), { headers: { Referer: 'https://mangadistrict.com/' } });
     const doc = this.parseDoc(html);
     const items = this.extractCards(doc);
@@ -101,7 +101,7 @@ Park.register({
   },
 
   async detail(id) {
-    const slug = String(id).replace(/^.*\\/series\\//, '').replace(/[?#].*$/, '').replace(/\\/$/, '');
+    const slug = String(id).replace(/^.*\/series\//, '').replace(/[?#].*$/, '').replace(/\/$/, '');
     const url = this.absoluteUrl(`https://mangadistrict.com/series/${encodeURIComponent(slug)}/`);
     if (!url) throw Park.error('NOT_FOUND', 'Некорректная ссылка MangaDistrict');
     const html = await this.http.text(url, { headers: { Referer: 'https://mangadistrict.com/' } });
