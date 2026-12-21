@@ -29,6 +29,10 @@ Park.register({
 
   BASE: 'https://mangadistrict.com',
 
+  async init() {
+    await this.cookies.set('https://mangadistrict.com/', { mtp_view: 'classic' });
+  },
+
   absoluteUrl(value, base = 'https://mangadistrict.com') {
     if (!value) return '';
     try {
